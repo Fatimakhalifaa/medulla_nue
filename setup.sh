@@ -15,17 +15,19 @@ cmake .. && make -j4
 # ICARUS
 htgettoken -a htvaultprod.fnal.gov  -i icarus
 
+httokensh -a htvaultprod.fnal.gov -i icarus -- /bin/bash
+
 # Running in the grid
 
 # Create Project
 rm -fr /pnfs/icarus/scratch/users/faabdalr/bNew_med/test
-python3 batch/medulla.py -t /exp/icarus/data/users/fatima/medulla_nue/selection/toml/nueCC_inclusive.toml -p /pnfs/icarus/scratch/users/faabdalr/nue/nue_ps -b 10 --create-project
+python3 batch/medulla.py -t /exp/icarus/data/users/fatima/medulla_nue/selection/toml/nueCC_inclusive.toml -p /pnfs/icarus/scratch/users/faabdalr/nue_xsec_sys -b 10 --create-project
 
 # Submit a test
-python3 batch/medulla.py -p /pnfs/icarus/scratch/users/faabdalr/nue/nue_ps_test -e icarus --test-job --branch feature/nue_analysis --memory 12000 --disk 30 --lifetime 2
+python3 batch/medulla.py -p /pnfs/icarus/scratch/users/faabdalr/nue/nue_all_test -e icarus --test-job --branch feature/nue_analysis --memory 12000 --disk 30 --lifetime 2
 
 # Submit all jobs
-python3 batch/medulla.py -p /pnfs/icarus/scratch/users/faabdalr/nue/nue_ps -e icarus --launch-jobs --branch feature/nue_analysis --memory 12000 --disk 30 --lifetime 10
+python3 batch/medulla.py -p /pnfs/icarus/scratch/users/faabdalr/nue_xsec_sys -e icarus --launch-jobs --branch feature/nue_analysis --memory 12000 --disk 30 --lifetime 10
 
 # Verify the test output 
 ls -lh /pnfs/icarus/scratch/users/faabdalr/nueCC_inclusive_all_ntest/output/
@@ -73,17 +75,19 @@ cmake .. && make -j4
 
 
 # Systematics
+./build/systematics/run_systematics systematics/toml/NuMI_nue_CV_ext_det.toml
 ./build/systematics/run_systematics systematics/toml/NuMI_nue_CV_ext.toml
 ./build/systematics/run_systematics systematics/toml/NuMI_nue_Geant4.toml
+./build/systematics/to_gundam systematics/toml/NuMI_nue_to_gundam.toml
 
 rm -fr /pnfs/icarus/scratch/users/faabdalr/bNew_med/nue_null
-python3 batch/medulla.py -t /exp/icarus/data/users/fatima/medulla_nue/selection/toml/nue_null_cv.toml -p /pnfs/icarus/scratch/users/faabdalr/bNew_med/nue_null2 -b 10 --create-project
+python3 batch/medulla.py -t /exp/icarus/data/users/fatima/medulla_nue/selection/toml/nue_null_cv.toml -p /pnfs/icarus/scratch/users/faabdalr/bNew_med/nue_null -b 10 --create-project
 
 # Submit a test
 python3 batch/medulla.py -p /pnfs/icarus/scratch/users/faabdalr/bNew_med/nue_null -e icarus --test-job --branch feature/nue_analysis --memory 12000 --disk 30 
 
 # Submit all jobs
-python3 batch/medulla.py -p /pnfs/icarus/scratch/users/faabdalr/bNew_med/nue_null2 -e icarus --launch-jobs --branch feature/nue_analysis --memory 12000 --disk 30 
+python3 batch/medulla.py -p /pnfs/icarus/scratch/users/faabdalr/bNew_med/nue_null -e icarus --launch-jobs --branch feature/nue_analysis --memory 12000 --disk 30 
 
 
 python3 batch/medulla.py -t /exp/icarus/data/users/fatima/medulla_nue/selection/toml/nue_gain.toml -p /pnfs/icarus/scratch/users/faabdalr/bNew_med/nue_gain -b 10 --create-project
@@ -108,15 +112,27 @@ python3 batch/medulla.py -p /pnfs/icarus/scratch/users/faabdalr/bNew_med/nue_wir
 python3 batch/medulla.py -t /exp/icarus/data/users/fatima/medulla_nue/selection/toml/nue_YZ_scint.toml -p /pnfs/icarus/scratch/users/faabdalr/bNew_med/nue_scint -b 10 --create-project
 python3 batch/medulla.py -p /pnfs/icarus/scratch/users/faabdalr/bNew_med/nue_scint -e icarus --launch-jobs --branch feature/nue_analysis --memory 12000 --disk 30
 
-
+python3 batch/medulla.py -t /exp/icarus/data/users/fatima/medulla_nue/selection/toml/nue_G4.toml -p /pnfs/icarus/scratch/users/faabdalr/bNew_med/nue_G4 -b 10 --create-project
+python3 batch/medulla.py -p /pnfs/icarus/scratch/users/faabdalr/bNew_med/nue_G4 -e icarus --launch-jobs --branch feature/nue_analysis --memory 12000 --disk 30
 
 
 
 Use job id 87075332@jobsub01.fnal.gov to retrieve output
 
+for f in /pnfs/icarus/persistent/users/dcarber/spine/NuMI_CV_ext/v09_89_01_02p02_redo/*.flat.root; do
+    echo "xroot://fndcadoor.fnal.gov:1094/pnfs/fnal.gov/usr/icarus/persistent/users/dcarber/spine/NuMI_CV_ext/v09_89_01_02p02_redo/$(basename $f)"
+done > /exp/icarus/data/users/fatima/NuMI_CV_ext_weights.txt
 
 
 
+for f in /pnfs/icarus/persistent/users/kyjung/G4Reweight/NuMI/icaruspro_production_v09_89_01_02p02_2025A_NuMI_nuCos_CV_detsys_nu_cos_CV_scrub/*.flat.root; do
+    echo "xroot://fndcadoor.fnal.gov:1094/pnfs/fnal.gov/usr/icarus/persistent/users/kyjung/G4Reweight/NuMI/icaruspro_production_v09_89_01_02p02_2025A_NuMI_nuCos_CV_detsys_nu_cos_CV_scrub/$(basename $f)"
+done >/exp/icarus/data/users/fatima/NuMI_CV_Ge_weights.txt
+
+
+# Source root
+. /cvmfs/larsoft.opensciencegrid.org/spack-v0.22.0-fermi/setup-env.sh
+spack load /hljl7gy
 
 
 

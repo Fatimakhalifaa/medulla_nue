@@ -1,21 +1,24 @@
 [input]
-path = '/exp/icarus/data/users/fatima/Medulla_output/NueCC_inclusive_all.root'
+path = '/exp/icarus/data/users/fatima/medulla_output/nue/selection/nue_all_noG4.root'
+#weights = '/exp/icarus/data/users/fatima/NuMI_CV_ext_weights.txt'
 weights = '/pnfs/icarus/persistent/users/dcarber/spine/NuMI_CV_ext/v09_89_01_02p02_redo/*.flat.root'
 
 use_additional_hash = true
 
 [output]
-path = '/exp/icarus/data/users/fatima/Medulla_output/Systematics/nue/nue_xsec_det_sys.root'
+#path = '/exp/icarus/data/users/fatima/Medulla_output/Systematics/nue_sys_all/nueCC_xsec_det_sys.root'
+
+path = '/exp/icarus/data/users/fatima/Medulla_output/nue/systematics/nue_xsec_det_sys.root'
 histogram_destination = 'variations/'
 
 [[sysvar]]
-#name = 'reco_leading_electron_p'
-#bins = [15, 0, 3000]
-name = 'reco_visible_energy'
-bins = [30, 0, 5]
+name = 'reco_leading_electron_p'
+bins = [30, 0, 3000]
+#name = 'reco_visible_energy'
+#bins = [30, 0, 5]
 
 [variations]
-keys = [ 'cv_nue','var00', 'var01p','var01m', 'var02m','var02p', 'var03m', 'var03p','var04m','var04p','var05','var06','var07','var08','var09']
+keys = [ 'cv_nue', 'var01p','var01m', 'var02m','var02p', 'var03m', 'var03p','var04m','var04p','var05','var06','var07','var08','var09']
 origin = 'events/'
 tree = 'selected'
 result_destination = 'detsys_results/'
@@ -67,14 +70,14 @@ action = 'copy'
 #name = 'nc_sideband'
 #action = 'copy'
 
-[[sys]]
-name = 'var00'
-type = 'variation'
-index = -1
-nsigma = [-3, -2, -1, 0, 1 ,2, 3]
-scale = [-3, -2, -1, 1, 1, 2, 3]
-ordinate = 'cv_nue'
-points = ['var00', 'var00', 'var00', 'cv_nue', 'var00', 'var00', 'var00']
+#[[sys]]
+#name = 'var00'
+#type = 'variation'
+#index = -1
+#nsigma = [-3, -2, -1, 0, 1 ,2, 3]
+#scale = [-3, -2, -1, 1, 1, 2, 3]
+#ordinate = 'cv_nue'
+#points = ['var00', 'var00', 'var00', 'cv_nue', 'var00', 'var00', 'var00']
 
 [[sys]]
 name = 'var01'
