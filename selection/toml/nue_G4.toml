@@ -34,37 +34,14 @@ fsthresh = [
 ]
 
 # =============================================================================
-# Samples — CV + data
+# Sample G4
 # =============================================================================
-
-# ICARUS MC NuMI Neutrino + Cosmics CV
-[[sample]]
-name = "cvext"
-path = "/pnfs/icarus/persistent/users/dcarber/spine/NuMI_CV_ext/v09_89_01_02p02_redo/*.root"
-#path = "/pnfs/icarus/persistent/users/dcarber/spine/NuMI_CV_ext/v09_89_01_02p02_redo/larcv_mc_20250721_205436_642649-f1a10d3d-9a4a-4e94-b646-9753847a8d2b.flat.root"
-#path = "/pnfs/icarus/persistent/users/dcarber/spine/combined_files/NuMI_CV_flat_cafs_2/*.root" # 500k sample 
-#path = "/pnfs/icarus/persistent/users/dcarber/spine/NuMI_CV_ext/v09_89_01_02p02_2/*.flat.root" # extended sample
-#path = "/pnfs/icarus/persistent/users/dcarber/spine/combined_files/NuMI_CV_flat_cafs_2/NuMI_CV_flat_cafs_2_01.root"
+[[sample]] # G4 (nue_G4.toml)
+name = "G4_CV"
+path = "/pnfs/icarus/persistent/users/kyjung/G4Reweight/NuMI/icaruspro_production_v09_89_01_02p02_2025A_NuMI_nuCos_CV_detsys_nu_cos_CV_scrub/*.flat.root"
 ismc = true
-disable = false # Optional: default = false
+disable = false
 
-# ICARUS data beam on (10%)
-[[sample]]
-name = "data"
-path = "/pnfs/icarus/persistent/users/spine/NuMI/onbeam/NuMI_data_flat_cafs_2/*.root"
-#path = "/pnfs/icarus/persistent/users/dcarber/spine/combined_files/NuMI_data_flat_cafs_2/*.root"
-#path = "/pnfs/icarus/persistent/users/dcarber/spine/combined_files/NuMI_data_flat_cafs_2/NuMI_data_flat_cafs_2_00.root"
-ismc = false
-disable = false # Optional: default = false
-
-# ICARUS data beam off
-[[sample]]
-name = "offbeam"
-path = "/pnfs/icarus/persistent/users/spine/NuMI/offbeam/*.root"
-#path = "/pnfs/icarus/persistent/users/dcarber/spine/combined_files/NuMI_offbeam_data_flat_cafs/*.root"
-#path = "/pnfs/icarus/persistent/users/dcarber/spine/combined_files/NuMI_offbeam_data_flat_cafs/NuMI_offbeam_combined_0.root"
-ismc = false
-disable = false # Optional: default = false
 
 # =============================================================================
 # Trees

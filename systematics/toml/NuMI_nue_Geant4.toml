@@ -1,34 +1,34 @@
 [input]
-path = '/exp/icarus/data/users/fatima/Medulla_output/NueCC_inclusive_all.root'
-weights = '/pnfs/icarus/persistent/users/spine/NuMI/Nu_det_sys/CV/*.root'
+path = '/exp/icarus/data/users/fatima/medulla_output/nue/selection/nue_G4.root'
+weights = '/pnfs/icarus/persistent/users/kyjung/G4Reweight/NuMI/icaruspro_production_v09_89_01_02p02_2025A_NuMI_nuCos_CV_detsys_nu_cos_CV_scrub/*.flat.root' #'/pnfs/icarus/persistent/users/spine/NuMI/Nu_det_sys/CV/*.root'
 
 use_additional_hash = true
 
 [output]
-path = '/exp/icarus/data/users/fatima/Medulla_output/Systematics/nue/nue_G4_sys.root'
+path = '/exp/icarus/data/users/fatima/Medulla_output/nue/systematics/nue_G4_sys_pi.root'
 histogram_destination = 'variations/'
 
 [[sysvar]]
 #name = 'reco_leading_electron_p'
 #bins = [15, 0, 3000]
-name = 'reco_visible_energy'
-bins = [30, 0, 5]
+#name = 'reco_visible_energy'
+#bins = [30, 0, 5]
+name = 'reco_leading_pion_p'
+bins = [30, 0, 3000]
 
 
 [[tree]]
-origin = 'events/cv/selected'
-destination = 'events/full/'
+origin = 'events/G4_CV/selected'
+destination = 'events/G4/'
 name = 'selected'
 action = 'add_weights'
-#table_types = ['variation']
 table_types = ['multisigma','multisim','variation']
 
 [[tree]]
-origin = 'events/cv/signal'
-destination = 'events/full/'
+origin = 'events/G4_CV/signal'
+destination = 'events/G4/'
 name = 'signal'
 action = 'add_weights'
-#table_types = ['multisim', 'multisigma']
 table_types = ['multisigma','multisim','variation']
 
 [[sys]]
