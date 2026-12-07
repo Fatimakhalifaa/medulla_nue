@@ -76,6 +76,12 @@ namespace vars
         return sum;
     }
     REGISTER_VAR_SCOPE(RegistrationScope::Both, extra_em_energy, extra_em_energy);
+    // Fixed-threshold wrappers: Medulla ignores "title", so each working point
+    // needs its own registered name to get its own output branch.
+    template<class T> double n_extra_em_25(const T & obj) { return n_extra_em_showers(obj, {25.0}); }
+    REGISTER_VAR_SCOPE(RegistrationScope::Both, n_extra_em_25, n_extra_em_25);
+    template<class T> double n_extra_em_50(const T & obj) { return n_extra_em_showers(obj, {50.0}); }
+    REGISTER_VAR_SCOPE(RegistrationScope::Both, n_extra_em_50, n_extra_em_50);
 }
 
 namespace cuts
@@ -107,5 +113,18 @@ namespace cuts
         return true;
     }
     REGISTER_CUT_SCOPE(RegistrationScope::Both, extra_em_shower_veto, extra_em_shower_veto);
+
+    // Fixed working points (see note above about "title").
+    template<class T> bool em_veto_0_25(const T & obj) { return extra_em_shower_veto(obj, {0.0, 25.0}); }
+    REGISTER_CUT_SCOPE(RegistrationScope::Both, em_veto_0_25, em_veto_0_25);
+    template<class T> bool em_veto_0_50(const T & obj) { return extra_em_shower_veto(obj, {0.0, 50.0}); }
+    REGISTER_CUT_SCOPE(RegistrationScope::Both, em_veto_0_50, em_veto_0_50);
+    template<class T> bool em_veto_1_50(const T & obj) { return extra_em_shower_veto(obj, {1.0, 50.0}); }
+    REGISTER_CUT_SCOPE(RegistrationScope::Both, em_veto_1_50, em_veto_1_50);
+    // nue only: single_shower_cut lives in cuts_nue.h. Remove these two in numu.
+    template<class T> bool single_shower_0_25(const T & obj) { return single_shower_cut(obj, {0.0, 25.0}); }
+    REGISTER_CUT_SCOPE(RegistrationScope::Both, single_shower_0_25, single_shower_0_25);
+    template<class T> bool single_shower_1_25(const T & obj) { return single_shower_cut(obj, {1.0, 25.0}); }
+    REGISTER_CUT_SCOPE(RegistrationScope::Both, single_shower_1_25, single_shower_1_25);
 }
 #endif // EM_SHOWER_VETO_H
