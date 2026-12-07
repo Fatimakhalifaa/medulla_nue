@@ -43,10 +43,6 @@ fsthresh = [
 [[sample]]
 name = "cvext"
 path = "/pnfs/icarus/persistent/users/dcarber/spine/NuMI_CV_ext/v09_89_01_02p02_redo/*.root"
-#path = "/pnfs/icarus/persistent/users/dcarber/spine/NuMI_CV_ext/v09_89_01_02p02_redo/larcv_mc_20250721_205436_642649-f1a10d3d-9a4a-4e94-b646-9753847a8d2b.flat.root"
-#path = "/pnfs/icarus/persistent/users/dcarber/spine/combined_files/NuMI_CV_flat_cafs_2/*.root" # 500k sample 
-#path = "/pnfs/icarus/persistent/users/dcarber/spine/NuMI_CV_ext/v09_89_01_02p02_2/*.flat.root" # extended sample
-#path = "/pnfs/icarus/persistent/users/dcarber/spine/combined_files/NuMI_CV_flat_cafs_2/NuMI_CV_flat_cafs_2_01.root"
 ismc = true
 disable = false # Optional: default = false
 
@@ -54,8 +50,6 @@ disable = false # Optional: default = false
 [[sample]]
 name = "data"
 path = "/pnfs/icarus/persistent/users/spine/NuMI/onbeam/NuMI_data_flat_cafs_2/*.root"
-#path = "/pnfs/icarus/persistent/users/dcarber/spine/combined_files/NuMI_data_flat_cafs_2/*.root"
-#path = "/pnfs/icarus/persistent/users/dcarber/spine/combined_files/NuMI_data_flat_cafs_2/NuMI_data_flat_cafs_2_00.root"
 ismc = false
 disable = false # Optional: default = false
 
@@ -63,8 +57,6 @@ disable = false # Optional: default = false
 [[sample]]
 name = "offbeam"
 path = "/pnfs/icarus/persistent/users/spine/NuMI/offbeam/*.root"
-#path = "/pnfs/icarus/persistent/users/dcarber/spine/combined_files/NuMI_offbeam_data_flat_cafs/*.root"
-#path = "/pnfs/icarus/persistent/users/dcarber/spine/combined_files/NuMI_offbeam_data_flat_cafs/NuMI_offbeam_combined_0.root"
 ismc = false
 disable = false # Optional: default = false
 
@@ -76,18 +68,16 @@ disable = false # Optional: default = false
 name = "selected"
 sim_only = false
 #isdata = false
-add_systematics = true
+add_systematics = false
 add_exposure = true
 mode = "reco"
 cut = [
     { name = "no_cut",                    type = "reco" },
     { name = "fiducial_cut",              type = "reco" },
     { name = "track_containment_cut",     type = "reco" },
-   #{ name = "valid_flashmatch",          type = "reco" },
     { name = "flash_cut",                 type = "reco", parameters = [ "@flash_low_t", "@flash_high_t" ] },
     { name = "vertex_distance_cut",       type = "reco", parameters = [ "@vertex_threshold" ] },
     { name = "has_particle_multiplicity", type = "reco", parameters = [1, 1] },
-   #{ name = "single_shower_cut",         type = "reco", parameters = [ 1.0, 25.0 ] },
    #{ name = "extra_em_shower_veto",      type = "reco", parameters = [ "@em_veto_max_extra", "@em_veto_ke_threshold" ] },
     { name = "no_photons",                type = "reco", parameters = [ "@photon_threshold"   ] },
     { name = "no_muons",                  type = "reco", parameters = [ "@muon_threshold" ] },
@@ -110,9 +100,25 @@ branch = [
     { name = "containment_cut",           type = "both"    },
     { name = "track_containment_cut",     type = "both"    },
     { name = "nonmuon_containment_cut",   type = "both"    },
-    { name = "single_shower_cut",         type = "both", parameters = [ 1.0, 25.0 ] },
-    #{ name = "nonprimary_shower_multiplicity", type = "both"},
-
+    # EM-shower veto flags (not in cut list -> toggle offline)
+    { name = "em_veto_0_25",          type = "both" },
+    { name = "em_veto_0_50",          type = "both" },
+    { name = "em_veto_1_50",          type = "both" },
+    { name = "single_shower_0_25",    type = "both" },
+    { name = "single_shower_1_25",    type = "both" },
+    # the counts too, so we can pick any threshold later
+    { name = "n_extra_em_0",          type = "both" },
+    { name = "n_extra_em_25",         type = "both" },
+    { name = "n_extra_em_50",         type = "both" },
+    { name = "n_extra_primary_em_25",       type = "both" },
+    { name = "n_extra_nonprimary_em_25",    type = "both" },
+    { name = "extra_em_energy_25",          type = "both" },
+    { name = "leading_extra_em_ke",         type = "both" },
+    { name = "leading_extra_em_pid",        type = "both" },
+    { name = "leading_extra_em_primary",    type = "both" },
+    { name = "leading_extra_em_vertex_dist",type = "both" },
+    { name = "leading_extra_em_angle_to_e", type = "both" },
+    { name = "nonprimary_shower_multiplicity", type = "both", parameters = [ 25.0 ] },
 
     # cuts as branch variables
     { name = "flash_cut",                 type = "both", parameters = [ "@flash_low_t", "@flash_high_t" ] },
@@ -135,13 +141,8 @@ branch = [
     { name = "leading_electron_energy_cut",  type = "both", parameters = [ "@electron_threshold" ] },
     { name = "electron_softmax_cut",         type = "reco", parameters = [ "@electron_softmax", "@greater_than" ] },
     { name = "primary_electron_softmax_cut", type = "reco", parameters = [ "@primary_softmax", "@greater_than" ] },
-    { name = "has_particle_multiplicity",    type = "both", parameters = [ 0.0, 2.0, 25.0 ], title = "has_photons"}, 
     { name = "vertex_z_veto_cut",         type = "both", parameters = [-100.0, 100.0] },
-    { name = "n_extra_em_showers",        type = "both", parameters = [ 25.0 ], title = "n_extra_em_25" },
-    { name = "n_extra_em_showers",        type = "both", parameters = [ 50.0 ], title = "n_extra_em_50" },
-    { name = "extra_em_energy",           type = "both", parameters = [ 25.0 ] },
     { name = "extra_em_shower_veto",      type = "both", parameters = [ "@em_veto_max_extra", "@em_veto_ke_threshold" ] },
-    #{ name = "crtpmt_veto",               type = "event", parameters = [ "@flash_low_t", "@flash_high_t" ], decrements_exposure = false},
 
     # Vertex & flash
     { name = "vertex_x",                  type = "both" },
@@ -371,7 +372,6 @@ cut = [
     { name = "neutrino",                   type = "true" },
     { name = "fiducial_cut",               type = "true" },
     { name = "has_particle_multiplicity",  type = "true",  parameters = [ 1, 1 ] },
-   #{ name = "track_containment_cut",      type = "true" },
     { name = "no_photons",                 type = "true",  parameters = [ "@photon_threshold"   ] },
     { name = "no_muons",                   type = "true",  parameters = [ "@muon_threshold" ] },
     { name = "leading_electron_energy_cut",type = "true",  parameters = [ "@electron_threshold" ] },
@@ -388,16 +388,6 @@ branch = [
     { name = "containment_cut",           type = "both"    },
     { name = "track_containment_cut",     type = "both"    },
     { name = "nonmuon_containment_cut",   type = "both"    },
-    # EM-shower veto flags (not in cut list -> toggle offline)
-    { name = "extra_em_shower_veto", type = "both", parameters = [ 0.0, 25.0 ], title = "em_veto_0_25" },
-    { name = "extra_em_shower_veto", type = "both", parameters = [ 0.0, 50.0 ], title = "em_veto_0_50" },
-    { name = "extra_em_shower_veto", type = "both", parameters = [ 1.0, 50.0 ], title = "em_veto_1_50" },
-    { name = "single_shower_cut",    type = "both", parameters = [ 0.0, 25.0 ], title = "single_shower_0_25" },
-    { name = "single_shower_cut",    type = "both", parameters = [ 1.0, 25.0 ], title = "single_shower_1_25" },
-    # the counts too, so we can pick any threshold later
-    { name = "n_extra_em_showers",   type = "both", parameters = [ 25.0 ], title = "n_extra_em_25" },
-    { name = "n_extra_em_showers",   type = "both", parameters = [ 50.0 ], title = "n_extra_em_50" },
-    #{ name = "nonprimary_shower_multiplicity", type = "both"},
 
     # cuts as branch variables
     { name = "flash_cut",                 type = "both", parameters = [ "@flash_low_t", "@flash_high_t" ] },
@@ -420,11 +410,20 @@ branch = [
     { name = "leading_electron_energy_cut",  type = "both", parameters = [ "@electron_threshold" ] },
     { name = "electron_softmax_cut",         type = "reco", parameters = [ "@electron_softmax", "@greater_than" ] },
     { name = "primary_electron_softmax_cut", type = "reco", parameters = [ "@primary_softmax", "@greater_than" ] },
-    { name = "has_particle_multiplicity",    type = "both", parameters = [ 0.0, 2.0, 25.0 ], title = "has_photons"},
+    #{ name = "has_particle_multiplicity",    type = "both", parameters = [ 0.0, 2.0, 25.0 ], title = "has_photons"},
     { name = "vertex_z_veto_cut",         type = "both", parameters = [-100.0, 100.0] }, 
-    { name = "n_extra_em_showers",        type = "both", parameters = [ 25.0 ], title = "n_extra_em_25" },
-    { name = "n_extra_em_showers",        type = "both", parameters = [ 50.0 ], title = "n_extra_em_50" },
-    { name = "extra_em_energy",           type = "both", parameters = [ 25.0 ] },
+    { name = "n_extra_em_0",          type = "both" },
+    { name = "n_extra_em_25",         type = "both" },
+    { name = "n_extra_em_50",         type = "both" },
+    { name = "n_extra_primary_em_25",       type = "both" },
+    { name = "n_extra_nonprimary_em_25",    type = "both" },
+    { name = "extra_em_energy_25",          type = "both" },
+    { name = "leading_extra_em_ke",         type = "both" },
+    { name = "leading_extra_em_pid",        type = "both" },
+    { name = "leading_extra_em_primary",    type = "both" },
+    { name = "leading_extra_em_vertex_dist",type = "both" },
+    { name = "leading_extra_em_angle_to_e", type = "both" },
+
     { name = "extra_em_shower_veto",      type = "both", parameters = [ "@em_veto_max_extra", "@em_veto_ke_threshold" ] },
 
     # Vertex & flash
@@ -667,8 +666,8 @@ cuts = [
     { name = "has_particle_multiplicity", parameters = [ 1, 1 ] },
     { name = "no_photons",                parameters = [ "@photon_threshold" ] },
     { name = "no_muons",                  parameters = [ "@muon_threshold" ] },
-   #{ name = "track_containment_cut" },
     { name = "leading_electron_energy_cut",    parameters = [ "@electron_threshold" ] },
+    { name = "vertex_z_veto_cut",         parameters = [-100.0, 100.0] },
 
 ]
 

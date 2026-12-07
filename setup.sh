@@ -20,14 +20,14 @@ httokensh -a htvaultprod.fnal.gov -i icarus -- /bin/bash
 # Running in the grid
 
 # Create Project
-rm -fr /pnfs/icarus/scratch/users/faabdalr/bNew_med/test
-python3 batch/medulla.py -t /exp/icarus/data/users/fatima/medulla_nue/selection/toml/nue_cvext.toml -p /pnfs/icarus/scratch/users/faabdalr/medulla/nue/nue_cvext -b 10 --create-project
+rm -fr /pnfs/icarus/scratch/users/faabdalr/medulla_output/nue/nue_cvext_test
+python3 batch/medulla.py -t /exp/icarus/data/users/fatima/medulla_nue/selection/toml/nue_cvext.toml -p /pnfs/icarus/scratch/users/faabdalr/medulla_output/nue/nue_cvext_test -b 10 --create-project
 
 # Submit a test
-python3 batch/medulla.py -p /pnfs/icarus/scratch/users/faabdalr/medulla/nue/nue_cvext_test -e icarus --test-job --branch feature/nue_analysis --memory 12000 --disk 30 --lifetime 2
+python3 batch/medulla.py -p /pnfs/icarus/scratch/users/faabdalr/medulla_output/nue/nue_cvext_test -e icarus --test-job --branch feature/nue_analysis --memory 12000 --disk 30 --lifetime 2
 
 # Submit all jobs
-python3 batch/medulla.py -p /pnfs/icarus/scratch/users/faabdalr/medulla/nue/nue_cvext -e icarus --test-job --branch feature/nue_analysis --memory 12000 --disk 30
+python3 batch/medulla.py -p /pnfs/icarus/scratch/users/faabdalr/medulla_output/nue/nue_cvext -e icarus --test-job --branch feature/nue_analysis --memory 12000 --disk 30
 
 # Verify the test output 
 ls -lh /pnfs/icarus/scratch/users/faabdalr/nueCC_inclusive_all_ntest/output/
