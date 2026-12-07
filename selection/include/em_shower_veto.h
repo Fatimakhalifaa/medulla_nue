@@ -127,4 +127,4 @@ namespace cuts
     template<class T> bool single_shower_1_25(const T & obj) { return single_shower_cut(obj, {1.0, 25.0}); }
     REGISTER_CUT_SCOPE(RegistrationScope::Both, single_shower_1_25, single_shower_1_25);
 }
-#endif // EM_SHOWER_VETO_H
+#endif // EM_SHOWER_VETO_H 
