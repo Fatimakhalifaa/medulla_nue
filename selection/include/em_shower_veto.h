@@ -24,6 +24,7 @@
 #define EM_SHOWER_VETO_H
 #include <vector>
 #include <cmath>
+#include <algorithm>
 
 #include "framework.h"
 #include "selectors.h"
@@ -82,6 +83,118 @@ namespace vars
     REGISTER_VAR_SCOPE(RegistrationScope::Both, n_extra_em_25, n_extra_em_25);
     template<class T> double n_extra_em_50(const T & obj) { return n_extra_em_showers(obj, {50.0}); }
     REGISTER_VAR_SCOPE(RegistrationScope::Both, n_extra_em_50, n_extra_em_50);
+    template<class T> double n_extra_em_0(const T & obj) { return n_extra_em_showers(obj, {0.0}); }
+    REGISTER_VAR_SCOPE(RegistrationScope::Both, n_extra_em_0, n_extra_em_0);
+    template<class T> double extra_em_energy_25(const T & obj) { return extra_em_energy(obj, {25.0}); }
+    REGISTER_VAR_SCOPE(RegistrationScope::Both, extra_em_energy_25, extra_em_energy_25);
+
+    // -----------------------------------------------------------------------
+    // Underlying quantities for studying the veto (not just pass/fail flags).
+    // -----------------------------------------------------------------------
+
+    /// Extra EM showers (not the leading electron) split by primary flag, KE >= 25 MeV.
+    template<class T>
+    double n_extra_primary_em_25(const T & obj)
+    {
+        size_t ie = selectors::leading_electron(obj);
+        size_t n(0);
+        for(size_t i = 0; i < obj.particles.size(); ++i)
+        {
+            const auto & p = obj.particles[i];
+            if(i != ie && pvars::pid(p) <= 1 && pvars::primary_classification(p) && pvars::ke(p) >= 25.0) ++n;
+        }
+        return n;
+    }
+    REGISTER_VAR_SCOPE(RegistrationScope::Both, n_extra_primary_em_25, n_extra_primary_em_25);
+
+    template<class T>
+    double n_extra_nonprimary_em_25(const T & obj)
+    {
+        size_t ie = selectors::leading_electron(obj);
+        size_t n(0);
+        for(size_t i = 0; i < obj.particles.size(); ++i)
+        {
+            const auto & p = obj.particles[i];
+            if(i != ie && pvars::pid(p) <= 1 && !pvars::primary_classification(p) && pvars::ke(p) >= 25.0) ++n;
+        }
+        return n;
+    }
+    REGISTER_VAR_SCOPE(RegistrationScope::Both, n_extra_nonprimary_em_25, n_extra_nonprimary_em_25);
+
+    /// Index of the highest-KE EM shower other than the leading electron (no threshold).
+    template<class T>
+    size_t leading_extra_em_index(const T & obj)
+    {
+        size_t ie = selectors::leading_electron(obj);
+        size_t best = kNoMatch;
+        double best_ke = -1.0;
+        for(size_t i = 0; i < obj.particles.size(); ++i)
+        {
+            const auto & p = obj.particles[i];
+            if(i == ie || pvars::pid(p) > 1) continue;
+            double ke = pvars::ke(p);
+            if(ke > best_ke) { best_ke = ke; best = i; }
+        }
+        return best;
+    }
+
+    /// KE (MeV) of the highest-KE extra EM shower; PLACEHOLDERVALUE if none.
+    template<class T>
+    double leading_extra_em_ke(const T & obj)
+    {
+        size_t i = leading_extra_em_index(obj);
+        return i == kNoMatch ? PLACEHOLDERVALUE : pvars::ke(obj.particles[i]);
+    }
+    REGISTER_VAR_SCOPE(RegistrationScope::Both, leading_extra_em_ke, leading_extra_em_ke);
+
+    /// PID (0 photon, 1 electron) of the highest-KE extra EM shower.
+    template<class T>
+    double leading_extra_em_pid(const T & obj)
+    {
+        size_t i = leading_extra_em_index(obj);
+        return i == kNoMatch ? PLACEHOLDERVALUE : pvars::pid(obj.particles[i]);
+    }
+    REGISTER_VAR_SCOPE(RegistrationScope::Both, leading_extra_em_pid, leading_extra_em_pid);
+
+    /// Primary flag (1/0) of the highest-KE extra EM shower.
+    template<class T>
+    double leading_extra_em_primary(const T & obj)
+    {
+        size_t i = leading_extra_em_index(obj);
+        return i == kNoMatch ? PLACEHOLDERVALUE : pvars::primary_classification(obj.particles[i]);
+    }
+    REGISTER_VAR_SCOPE(RegistrationScope::Both, leading_extra_em_primary, leading_extra_em_primary);
+
+    /// Distance (cm) from the interaction vertex to the start of the highest-KE extra EM shower.
+    /// Large values = displaced conversion (pi0-like photon).
+    template<class T>
+    double leading_extra_em_vertex_dist(const T & obj)
+    {
+        size_t i = leading_extra_em_index(obj);
+        if(i == kNoMatch) return PLACEHOLDERVALUE;
+        const auto & p = obj.particles[i];
+        double dx = p.start_point[0] - obj.vertex[0];
+        double dy = p.start_point[1] - obj.vertex[1];
+        double dz = p.start_point[2] - obj.vertex[2];
+        return std::sqrt(dx*dx + dy*dy + dz*dz);
+    }
+    REGISTER_VAR_SCOPE(RegistrationScope::Both, leading_extra_em_vertex_dist, leading_extra_em_vertex_dist);
+
+    /// Angle (deg) between the leading electron and the highest-KE extra EM shower.
+    /// Small angles = likely a fragment of the electron's own shower.
+    template<class T>
+    double leading_extra_em_angle_to_e(const T & obj)
+    {
+        size_t ie = selectors::leading_electron(obj);
+        size_t i  = leading_extra_em_index(obj);
+        if(ie == kNoMatch || i == kNoMatch) return PLACEHOLDERVALUE;
+        const auto & e = obj.particles[ie];
+        const auto & p = obj.particles[i];
+        double c = e.start_dir[0]*p.start_dir[0] + e.start_dir[1]*p.start_dir[1] + e.start_dir[2]*p.start_dir[2];
+        c = std::max(-1.0, std::min(1.0, c));
+        return std::acos(c) * 180.0 / M_PI;
+    }
+    REGISTER_VAR_SCOPE(RegistrationScope::Both, leading_extra_em_angle_to_e, leading_extra_em_angle_to_e);
 }
 
 namespace cuts

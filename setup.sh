@@ -27,7 +27,7 @@ python3 batch/medulla.py -t /exp/icarus/data/users/fatima/medulla_nue/selection/
 python3 batch/medulla.py -p /pnfs/icarus/scratch/users/faabdalr/medulla_output/nue/nue_cvext_test -e icarus --test-job --branch feature/nue_analysis --memory 12000 --disk 30 --lifetime 2
 
 # Submit all jobs
-python3 batch/medulla.py -p /pnfs/icarus/scratch/users/faabdalr/medulla_output/nue/nue_cvext -e icarus --test-job --branch feature/nue_analysis --memory 12000 --disk 30
+python3 batch/medulla.py -p /pnfs/icarus/scratch/users/faabdalr/medulla_output/nue/nue_cvext -e icarus --launch-jobs --branch feature/nue_analysis --memory 12000 --disk 30
 
 # Verify the test output 
 ls -lh /pnfs/icarus/scratch/users/faabdalr/nueCC_inclusive_all_ntest/output/
@@ -80,40 +80,33 @@ cmake .. && make -j4
 ./build/systematics/run_systematics systematics/toml/NuMI_nue_Geant4.toml
 ./build/systematics/to_gundam systematics/toml/NuMI_nue_to_gundam.toml
 
-rm -fr /pnfs/icarus/scratch/users/faabdalr/bNew_med/nue_null
-python3 batch/medulla.py -t /exp/icarus/data/users/fatima/medulla_nue/selection/toml/nue_null_cv.toml -p /pnfs/icarus/scratch/users/faabdalr/bNew_med/nue_null -b 10 --create-project
+rm -fr /pnfs/icarus/scratch/users/faabdalr/medulla_output/nue/nue_null
+python3 batch/medulla.py -t /exp/icarus/data/users/fatima/medulla_nue/selection/toml/nue_null_cv.toml -p /pnfs/icarus/scratch/users/faabdalr/medulla_output/nue/nue_null -b 10 --create-project
+python3 batch/medulla.py -p /pnfs/icarus/scratch/users/faabdalr/medulla_output/nue/nue_null -e icarus --launch-jobs --branch feature/nue_analysis --memory 12000 --disk 30 
 
-# Submit a test
-python3 batch/medulla.py -p /pnfs/icarus/scratch/users/faabdalr/bNew_med/nue_null -e icarus --test-job --branch feature/nue_analysis --memory 12000 --disk 30 
+python3 batch/medulla.py -t /exp/icarus/data/users/fatima/medulla_nue/selection/toml/nue_gain.toml -p /pnfs/icarus/scratch/users/faabdalr/medulla_output/nue/nue_gain -b 10 --create-project
+python3 batch/medulla.py -p /pnfs/icarus/scratch/users/faabdalr/medulla_output/nue/nue_gain -e icarus --launch-jobs --branch feature/nue_analysis --memory 12000 --disk 30
 
-# Submit all jobs
-python3 batch/medulla.py -p /pnfs/icarus/scratch/users/faabdalr/bNew_med/nue_null -e icarus --launch-jobs --branch feature/nue_analysis --memory 12000 --disk 30 
+python3 batch/medulla.py -t /exp/icarus/data/users/fatima/medulla_nue/selection/toml/nue_coh.toml -p /pnfs/icarus/scratch/users/faabdalr/medulla_output/nue/nue_coh -b 10 --create-project
+python3 batch/medulla.py -p /pnfs/icarus/scratch/users/faabdalr/medulla_output/nue/nue_coh -e icarus --launch-jobs --branch feature/nue_analysis --memory 12000 --disk 30
 
+python3 batch/medulla.py -t /exp/icarus/data/users/fatima/medulla_nue/selection/toml/nue_cath_bend.toml -p /pnfs/icarus/scratch/users/faabdalr/medulla_output/nue/nue_cath -b 10 --create-project
+python3 batch/medulla.py -p /pnfs/icarus/scratch/users/faabdalr/medulla_output/nue/nue_cath -e icarus --launch-jobs --branch feature/nue_analysis --memory 12000 --disk 30
 
-python3 batch/medulla.py -t /exp/icarus/data/users/fatima/medulla_nue/selection/toml/nue_gain.toml -p /pnfs/icarus/scratch/users/faabdalr/bNew_med/nue_gain -b 10 --create-project
-python3 batch/medulla.py -p /pnfs/icarus/scratch/users/faabdalr/bNew_med/nue_gain -e icarus --launch-jobs --branch feature/nue_analysis --memory 12000 --disk 30
+python3 batch/medulla.py -t /exp/icarus/data/users/fatima/medulla_nue/selection/toml/nue_int.toml -p /pnfs/icarus/scratch/users/faabdalr/medulla_output/nue/nue_int -b 10 --create-project
+python3 batch/medulla.py -p /pnfs/icarus/scratch/users/faabdalr/medulla_output/nue/nue_int -e icarus --launch-jobs --branch feature/nue_analysis --memory 12000 --disk 30
 
-python3 batch/medulla.py -t /exp/icarus/data/users/fatima/medulla_nue/selection/toml/nue_coh.toml -p /pnfs/icarus/scratch/users/faabdalr/bNew_med/nue_coh -b 10 --create-project
-python3 batch/medulla.py -p /pnfs/icarus/scratch/users/faabdalr/bNew_med/nue_coh -e icarus --launch-jobs --branch feature/nue_analysis --memory 12000 --disk 30
+python3 batch/medulla.py -t /exp/icarus/data/users/fatima/medulla_nue/selection/toml/nue_liftime.toml -p /pnfs/icarus/scratch/users/faabdalr/medulla_output/nue/nue_liftime -b 10 --create-project
+python3 batch/medulla.py -p /pnfs/icarus/scratch/users/faabdalr/medulla_output/nue/nue_liftime -e icarus --launch-jobs --branch feature/nue_analysis --memory 12000 --disk 30
 
-python3 batch/medulla.py -t /exp/icarus/data/users/fatima/medulla_nue/selection/toml/nue_cath_bend.toml -p /pnfs/icarus/scratch/users/faabdalr/bNew_med/nue_cath -b 10 --create-project
-python3 batch/medulla.py -p /pnfs/icarus/scratch/users/faabdalr/bNew_med/nue_cath -e icarus --launch-jobs --branch feature/nue_analysis --memory 12000 --disk 30
+python3 batch/medulla.py -t /exp/icarus/data/users/fatima/medulla_nue/selection/toml/nue_wire_recomb.toml -p /pnfs/icarus/scratch/users/faabdalr/medulla_output/nue/nue_wire -b 10 --create-project
+python3 batch/medulla.py -p /pnfs/icarus/scratch/users/faabdalr/medulla_output/nue/nue_wire -e icarus --launch-jobs --branch feature/nue_analysis --memory 12000 --disk 30
 
+python3 batch/medulla.py -t /exp/icarus/data/users/fatima/medulla_nue/selection/toml/nue_YZ_scint.toml -p /pnfs/icarus/scratch/users/faabdalr/medulla_output/nue/nue_scint -b 10 --create-project
+python3 batch/medulla.py -p /pnfs/icarus/scratch/users/faabdalr/medulla_output/nue/nue_scint -e icarus --launch-jobs --branch feature/nue_analysis --memory 12000 --disk 30
 
-python3 batch/medulla.py -t /exp/icarus/data/users/fatima/medulla_nue/selection/toml/nue_int.toml -p /pnfs/icarus/scratch/users/faabdalr/bNew_med/nue_int -b 10 --create-project
-python3 batch/medulla.py -p /pnfs/icarus/scratch/users/faabdalr/bNew_med/nue_int -e icarus --launch-jobs --branch feature/nue_analysis --memory 12000 --disk 30
-
-python3 batch/medulla.py -t /exp/icarus/data/users/fatima/medulla_nue/selection/toml/nue_liftime.toml -p /pnfs/icarus/scratch/users/faabdalr/bNew_med/nue_liftime -b 10 --create-project
-python3 batch/medulla.py -p /pnfs/icarus/scratch/users/faabdalr/bNew_med/nue_liftime -e icarus --launch-jobs --branch feature/nue_analysis --memory 12000 --disk 30
-
-python3 batch/medulla.py -t /exp/icarus/data/users/fatima/medulla_nue/selection/toml/nue_wire_recomb.toml -p /pnfs/icarus/scratch/users/faabdalr/bNew_med/nue_wire -b 10 --create-project
-python3 batch/medulla.py -p /pnfs/icarus/scratch/users/faabdalr/bNew_med/nue_wire -e icarus --launch-jobs --branch feature/nue_analysis --memory 12000 --disk 30
-
-python3 batch/medulla.py -t /exp/icarus/data/users/fatima/medulla_nue/selection/toml/nue_YZ_scint.toml -p /pnfs/icarus/scratch/users/faabdalr/bNew_med/nue_scint -b 10 --create-project
-python3 batch/medulla.py -p /pnfs/icarus/scratch/users/faabdalr/bNew_med/nue_scint -e icarus --launch-jobs --branch feature/nue_analysis --memory 12000 --disk 30
-
-python3 batch/medulla.py -t /exp/icarus/data/users/fatima/medulla_nue/selection/toml/nue_G4.toml -p /pnfs/icarus/scratch/users/faabdalr/bNew_med/nue_G4 -b 10 --create-project
-python3 batch/medulla.py -p /pnfs/icarus/scratch/users/faabdalr/bNew_med/nue_G4 -e icarus --launch-jobs --branch feature/nue_analysis --memory 12000 --disk 30
+python3 batch/medulla.py -t /exp/icarus/data/users/fatima/medulla_nue/selection/toml/nue_G4.toml -p /pnfs/icarus/scratch/users/faabdalr/medulla_output/nue/nue_G4 -b 10 --create-project
+python3 batch/medulla.py -p /pnfs/icarus/scratch/users/faabdalr/medulla_output/nue/nue_G4 -e icarus --launch-jobs --branch feature/nue_analysis --memory 12000 --disk 30
 
 
 
@@ -133,8 +126,3 @@ done >/exp/icarus/data/users/fatima/NuMI_CV_Ge_weights.txt
 # Source root
 . /cvmfs/larsoft.opensciencegrid.org/spack-v0.22.0-fermi/setup-env.sh
 spack load /hljl7gy
-
-
-
-
-
